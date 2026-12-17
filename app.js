@@ -172,9 +172,9 @@ async function play() {
 }
 function updatePlayer() {
   const m = moves();
-  $('moves').innerHTML = (chosen ? `<span class="mv start${step === 0 ? ' next' : ''}" data-i="-1">0</span>` : '') + m.map((t, i) => `<span class="mv${i < step - 1 ? ' past' : ''}${i === step - 1 ? ' next' : ''}" data-i="${i}">${t}</span>`).join('');
+  $('moves').innerHTML = (chosen ? `<span class="mv start${step === 0 ? ' next' : ''}" data-i="-1"></span>` : '') + m.map((t, i) => `<span class="mv${i < step - 1 ? ' past' : ''}${i === step - 1 ? ' next' : ''}" data-i="${i}">${t}</span>`).join('');
   $('stepinfo').textContent = chosen ? `${step} / ${m.length}` : '';
-  $('play').textContent = playing ? '⏸' : '▶';
+  $('play').firstElementChild.firstElementChild.setAttribute('d', playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 5v14l11-7z');
   if (!chosen) { $('check').innerHTML = ''; return; }
   const rows = [];
   const cross = (stage === '222' ? adjEdges(chosen.slots[0]) : D_EDGES).map(p => p.join(','));

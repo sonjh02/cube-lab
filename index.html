@@ -42,6 +42,11 @@
   #ptitle { font-weight: 700; font-size: 15px; }
   #moves { font-family: Verdana, "DejaVu Sans", system-ui, sans-serif; font-size: 20px; margin-top: 8px; display:flex; flex-wrap:wrap; gap:6px; }
   .mv { padding: 3px 7px; border-radius: 7px; background:#262a36; cursor:pointer; }
+  #ctl { justify-content: center; }
+  #ctl button { width: 48px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; }
+  #ctl svg { width: 24px; height: 24px; fill: currentColor; }
+  .mv.start { display: flex; align-items: center; justify-content: center; min-width: 30px; }
+  .mv.start::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
   .mv.past { color: var(--dim); }
   .mv.next { background: var(--xx); color:#1a1200; font-weight:700; }
   #check { margin-top: 10px; font-size: 14px; display:grid; gap: 4px; }
@@ -78,8 +83,8 @@
   <section class="card" id="b">
     <div class="label"><span id="ptitle">—</span><span id="stepinfo"></span></div>
     <div id="stage"><button id="fast" class="primary">2x</button><div class="wrapcube"><div id="cube"></div></div></div>
-    <div class="row" style="justify-content:center">
-      <button id="first">⏮</button><button id="prev">◀</button><button id="play" class="primary">▶</button><button id="next">▶|</button><button id="last">⏭</button>
+    <div class="row" id="ctl">
+      <button id="first" aria-label="First"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4l2 2-6 6 6 6-2 2-8-8z"/></svg></button><button id="play" class="primary" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button><button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4L7 6l6 6-6 6 2 2 8-8z"/></svg></button><button id="last" aria-label="Last"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
     </div>
     <div class="row" style="justify-content:center">
       <label class="t">Speed <input type="range" id="speed" min="120" max="900" value="420" style="direction:rtl"></label>
@@ -90,7 +95,7 @@
     <div id="check"></div>
   </section>
 </main>
-<script src="cube.js?v=1797480003"></script>
-<script src="app.js?v=1797480003"></script>
+<script src="cube.js?v=1797480004"></script>
+<script src="app.js?v=1797480004"></script>
 </body>
 </html>
