@@ -79,6 +79,7 @@ function targets() {
   }
   return targetHomes(stage === 'cross' || !chosen ? [] : chosen.slots);
 }
+const CENTER = { '0,1,0': 'U', '0,-1,0': 'D', '1,0,0': 'R', '-1,0,0': 'L', '0,0,1': 'F', '0,0,-1': 'B' };
 function render(anim) {
   const tg = new Set(targets());
   const solved = new Set(targets().filter(h => pieceSolved(stickers, h)));
@@ -93,12 +94,16 @@ function render(anim) {
     const center = s.home.split(',').filter(v => v !== '0').length === 1;
     const on = !highlight || center || tg.has(s.home);
     el.firstChild.style.background = on ? COLORS[s.color] : DIM;
+    if (center) {
+      const turning = anim && s.pos[anim.axis] === anim.layer;
+      el.firstChild.innerHTML = `<b style="transform:rotate(calc(var(--vy) * ${s.n[1]} + ${turning ? anim.deg * anim.layer : 0}deg))${"RBL".includes(s.color) ? ";color:#fff" : ""}">${CENTER[s.home]}</b>`;
+    }
     el.classList.toggle('done', highlight && solved.has(s.home));
     el.classList.toggle('slot', highlight && slotSet.has(s.home));
   });
 }
 let viewX = -28, viewY = -38;
-function setView() { $('cube').style.transform = `rotateX(${viewX}deg) rotateY(${viewY}deg)`; }
+function setView() { $('cube').style.setProperty('--vy', Math.round(viewY / 90) * 90 + 'deg'); $('cube').style.transform = `rotateX(${viewX}deg) rotateY(${viewY}deg)`; }
 (function dragSetup() {
   const stage = $('stage');
   let drag = null;
