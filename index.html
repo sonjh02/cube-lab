@@ -15,11 +15,11 @@
   @media (min-width: 900px) { main { grid-template-columns: 420px 1fr; grid-template-areas: "tabs tabs" "scr player" "list player"; grid-template-rows: auto auto 1fr; align-items: start; } }
   .card { background: var(--card); border-radius: 14px; padding: 14px; }
   .label { font-size: 13px; color: var(--dim); margin-bottom: 6px; display:flex; justify-content:space-between; }
-  #scr { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 21px; font-weight: 700; line-height: 1.55; word-spacing: 4px; }
+  #scr { font-family: Verdana, "DejaVu Sans", system-ui, sans-serif; font-size: 21px; font-weight: 700; line-height: 1.55; word-spacing: 4px; }
   button { font-size: 16px; padding: 9px 13px; border-radius: 10px; border: 0; cursor: pointer; background: #3a3f50; color: var(--fg); }
   button.primary { background: var(--xx); color: #1a1200; font-weight: 700; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top: 10px; }
-  #custom input { flex:1; min-width: 160px; font-size: 15px; padding: 9px; border-radius: 10px; border: 1px solid #3a3f50; background: #12141a; color: var(--fg); font-family: Consolas, monospace; }
+  #custom input { flex:1; min-width: 160px; font-size: 15px; padding: 9px; border-radius: 10px; border: 1px solid #3a3f50; background: #12141a; color: var(--fg); font-family: Verdana, "DejaVu Sans", system-ui, sans-serif; }
   .grp { font-size: 13px; font-weight: 700; margin: 10px 0 6px; }
   .grp.x { color: var(--x); } .grp.xx { color: var(--xx); }
   .sol { display:grid; grid-template-columns: 58px 26px 1fr; gap: 8px; align-items:center; padding: 7px 8px; border-radius: 9px; cursor:pointer; border: 1px solid transparent; }
@@ -28,7 +28,7 @@
   .sol .nm { font-weight: 700; font-size: 14px; }
   .sol .ln { color: var(--dim); font-size: 14px; text-align:right; }
   .sol.best .ln { color: var(--ok); font-weight: 700; }
-  .sol code { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 15px; word-spacing: 3px; }
+  .sol code { font-family: Verdana, "DejaVu Sans", system-ui, sans-serif; font-size: 15px; word-spacing: 3px; }
   #stage { position: relative; height: 330px; display:flex; align-items:center; justify-content:center; touch-action: none; cursor: grab; user-select:none; }
   #cube { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
   .st { position:absolute; left:-27px; top:-27px; width:54px; height:54px; background:#0b0b0e; padding:3px; backface-visibility: hidden; }
@@ -40,7 +40,7 @@
   .wrapcube { perspective: 900px; }
   @media (max-width: 420px) { #stage { height: 280px; } .wrapcube { zoom: .82; } }
   #ptitle { font-weight: 700; font-size: 15px; }
-  #moves { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 20px; margin-top: 8px; display:flex; flex-wrap:wrap; gap:6px; }
+  #moves { font-family: Verdana, "DejaVu Sans", system-ui, sans-serif; font-size: 20px; margin-top: 8px; display:flex; flex-wrap:wrap; gap:6px; }
   .mv { padding: 3px 7px; border-radius: 7px; background:#262a36; cursor:pointer; }
   .mv.past { color: var(--dim); }
   .mv.start { font-family: system-ui, sans-serif; font-size: 15px; }
@@ -91,7 +91,7 @@
     <div id="check"></div>
   </section>
 </main>
-<script src="cube.js?v=1797480001"></script>
-<script src="app.js?v=1797480001"></script>
+<script src="cube.js?v=1797480002"></script>
+<script src="app.js?v=1797480002"></script>
 </body>
 </html>
