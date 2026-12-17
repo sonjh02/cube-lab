@@ -14,7 +14,7 @@ async function load() {
 }
 function solve(scr) {
   const mv = scr.trim().split(/\s+/).filter(Boolean).map(t => NAMES.indexOf(t));
-  if (mv.some(i => i < 0) || mv.length > 256) throw new Error('알 수 없는 기호가 있어요');
+  if (mv.some(i => i < 0) || mv.length > 256) throw new Error('Invalid scramble');
   new Uint8Array(w.memory.buffer, w.scr_ptr(), 256).set(mv);
   const one = (mask, slots) => {
     const n = w.solve(mv.length, mask);

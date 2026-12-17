@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>크로스 → XX-Cross 연습</title>
+<title>Cube Lab</title>
 <style>
   :root { --bg:#12141a; --card:#1d2029; --fg:#e8e8ee; --dim:#8a8ea0; --x:#4a90ff; --xx:#ff9a3c; --ok:#3ddc84; }
   * { box-sizing: border-box; }
@@ -12,9 +12,7 @@
   main { grid-template-areas: "tabs" "scr" "player" "list"; }
   #tabs { grid-area: tabs; }
   #a { grid-area: scr; } #b { grid-area: player; } #c { grid-area: list; }
-  @media (min-width: 900px) { main { grid-template-columns: 420px 1fr; grid-template-areas: "tabs tabs" "scr player" "list player"; align-items: start; } }
-  h1 { font-size: 19px; margin: 0 0 2px; }
-  .hold { color: var(--dim); font-size: 13px; line-height: 1.5; }
+  @media (min-width: 900px) { main { grid-template-columns: 420px 1fr; grid-template-areas: "tabs tabs" "scr player" "list player"; grid-template-rows: auto auto 1fr; align-items: start; } }
   .card { background: var(--card); border-radius: 14px; padding: 14px; }
   .label { font-size: 13px; color: var(--dim); margin-bottom: 6px; display:flex; justify-content:space-between; }
   #scr { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 21px; font-weight: 700; line-height: 1.55; word-spacing: 4px; }
@@ -48,7 +46,6 @@
   .mv.start { font-family: system-ui, sans-serif; font-size: 15px; }
   .mv.next { background: var(--xx); color:#1a1200; font-weight:700; }
   #check { margin-top: 10px; font-size: 14px; display:grid; gap: 4px; }
-  .ck small { color: var(--dim); margin-left: 6px; }
   .ck.ok { color: var(--ok); }
   #loading { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(14,16,22,.92); color: #e8e8ee; font: 15px system-ui, sans-serif; }
   #loading[hidden] { display: none; }
@@ -63,40 +60,38 @@
 </style>
 </head>
 <body>
-<div id="loading"><div>솔버 로딩 중…</div><div class="track"><div id="loadbar"></div></div></div>
+<div id="loading"><div>Loading…</div><div class="track"><div id="loadbar"></div></div></div>
 <main>
-  <nav id="tabs"><a href="#cross" data-st="cross">① 크로스</a><a href="#222" data-st="222">② 2x2x2</a><a href="#x" data-st="x">③ X-Cross</a><a href="#xx" data-st="xx">④ XX-Cross</a></nav>
+  <nav id="tabs"><a href="#cross" data-st="cross">Cross</a><a href="#222" data-st="222">2x2x2</a><a href="#x" data-st="x">X-Cross</a><a href="#xx" data-st="xx">XX-Cross</a></nav>
   <div class="card" id="a">
-      <h1>크로스 → XX-Cross 연습</h1>
-      <div class="hold">노랑 위 · 주황 앞 · 파랑 오른쪽으로 잡고 스크램블 → 흰 크로스는 아래</div>
-      <div class="label" style="margin-top:12px"><span>스크램블</span><span id="status">솔버 준비 중… (표 생성)</span></div>
+      <div class="label"><span>Scramble</span><span id="status"></span></div>
       <div id="scr">—</div>
       <div class="row">
-        <button class="primary" id="new">새 스크램블 (N)</button>
+        <button class="primary" id="new">New scramble</button>
       </div>
-      <form class="row" id="custom"><input id="cin" placeholder="스크램블 직접 입력" autocomplete="off"><button>풀기</button></form>
+      <form class="row" id="custom"><input id="cin" placeholder="Enter a scramble" autocomplete="off"><button>Solve</button></form>
     </div>
     <div class="card" id="c">
-      <div class="grp" id="ltitle"></div>
+      <div class="grp" id="ltitle">Solutions</div>
       <div id="list"></div>
     </div>
 
   <section class="card" id="b">
     <div class="label"><span id="ptitle">—</span><span id="stepinfo"></span></div>
-    <div id="stage"><button id="fast" class="primary">2배속</button><div class="wrapcube"><div id="cube"></div></div></div>
+    <div id="stage"><button id="fast" class="primary">2x</button><div class="wrapcube"><div id="cube"></div></div></div>
     <div class="row" style="justify-content:center">
       <button id="first">⏮</button><button id="prev">◀</button><button id="play" class="primary">▶</button><button id="next">▶|</button><button id="last">⏭</button>
     </div>
     <div class="row" style="justify-content:center">
-      <label class="t">속도 <input type="range" id="speed" min="120" max="900" value="420" style="direction:rtl"></label>
-      <label class="t"><input type="checkbox" id="hl" checked> 타겟만 색칠</label>
-      <button id="resetview">시점 초기화</button>
+      <label class="t">Speed <input type="range" id="speed" min="120" max="900" value="420" style="direction:rtl"></label>
+      <label class="t"><input type="checkbox" id="hl" checked> Highlight target</label>
+      <button id="resetview">Reset view</button>
     </div>
     <div id="moves"></div>
     <div id="check"></div>
   </section>
 </main>
-<script src="cube.js?v=1797411317"></script>
-<script src="app.js?v=1797411317"></script>
+<script src="cube.js?v=1797480001"></script>
+<script src="app.js?v=1797480001"></script>
 </body>
 </html>

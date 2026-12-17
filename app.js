@@ -1,10 +1,8 @@
 'use strict';
 const S = 54;
 const DIM = '#3a3d46';
-const COLOR_KO = { U: '노랑', D: '흰', F: '주황', B: '빨강', R: '파랑', L: '초록' };
-const SLOT_KO = { FR: '앞오른쪽', FL: '앞왼쪽', BL: '뒤왼쪽', BR: '뒤오른쪽' };
 const $ = (id) => document.getElementById(id);
-const worker = new Worker('worker.js?v=1797398732');
+const worker = new Worker('worker.js?v=1797480000');
 let ready = false, reqId = 0;
 let current = null;
 let chosen = null;
@@ -12,10 +10,10 @@ let step = 0, animating = false, playing = false, highlight = true;
 let stickers = [], els = [];
 let goToken = 0;
 const STAGES = {
-  cross: { key: 'cross', name: '크로스', list: '흰 크로스 · 최단' },
-  '222': { key: 'block', name: '2x2x2', list: '2x2x2 블록 · 슬롯별 최단 (코너 + 엣지 + 옆 크로스 엣지 2개)' },
-  x:     { key: 'x', name: 'X-Cross', list: 'X-Cross · 슬롯별 최단' },
-  xx:    { key: 'xx', name: 'XX-Cross', list: 'XX-Cross · 조합별 최단' },
+  cross: { key: 'cross', name: 'Cross' },
+  '222': { key: 'block', name: '2x2x2' },
+  x:     { key: 'x', name: 'X-Cross' },
+  xx:    { key: 'xx', name: 'XX-Cross' },
 };
 let stage = STAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'cross';
 function adjEdges(sl) { const e = SLOTS[sl].edge; return D_EDGES.filter(d => (d[0] !== 0 && d[0] === e[0]) || (d[2] !== 0 && d[2] === e[2])); }
@@ -172,29 +170,21 @@ async function play() {
   while (playing && await stepFwd()) await new Promise(r => setTimeout(r, 120));
   playing = false; updatePlayer();
 }
-function pieceLabel(home) {
-  const p = home.split(',').map(Number);
-  const faces = [];
-  if (p[1] === -1) faces.push('D'); if (p[1] === 1) faces.push('U');
-  if (p[2] === 1) faces.push('F'); if (p[2] === -1) faces.push('B');
-  if (p[0] === 1) faces.push('R'); if (p[0] === -1) faces.push('L');
-  return faces.map(f => COLOR_KO[f]).join('·');
-}
 function updatePlayer() {
   const m = moves();
-  $('moves').innerHTML = (chosen ? `<span class="mv start${step === 0 ? ' next' : ''}" data-i="-1">시작</span>` : '') + m.map((t, i) => `<span class="mv${i < step - 1 ? ' past' : ''}${i === step - 1 ? ' next' : ''}" data-i="${i}">${t}</span>`).join('');
-  $('stepinfo').textContent = chosen ? `${step} / ${m.length}수` : '';
+  $('moves').innerHTML = (chosen ? `<span class="mv start${step === 0 ? ' next' : ''}" data-i="-1">Start</span>` : '') + m.map((t, i) => `<span class="mv${i < step - 1 ? ' past' : ''}${i === step - 1 ? ' next' : ''}" data-i="${i}">${t}</span>`).join('');
+  $('stepinfo').textContent = chosen ? `${step} / ${m.length}` : '';
   $('play').textContent = playing ? '⏸' : '▶';
   if (!chosen) { $('check').innerHTML = ''; return; }
   const rows = [];
   const cross = (stage === '222' ? adjEdges(chosen.slots[0]) : D_EDGES).map(p => p.join(','));
   const crossDone = cross.filter(h => pieceSolved(stickers, h)).length;
-  rows.push(`<div class="ck${crossDone === cross.length ? ' ok' : ''}">${crossDone === cross.length ? '✓' : '○'} 크로스 엣지 ${crossDone}/${cross.length} <small>${cross.map(h => (pieceSolved(stickers, h) ? '✓' : '·') + pieceLabel(h)).join(' ')}</small></div>`);
+  rows.push(`<div class="ck${crossDone === cross.length ? ' ok' : ''}">${crossDone === cross.length ? '✓' : '○'} Cross edges ${crossDone}/${cross.length}</div>`);
   for (const s of (stage === 'cross' ? [] : chosen.slots)) {
     for (const kind of ['corner', 'edge']) {
       const h = SLOTS[s][kind].join(',');
       const ok = pieceSolved(stickers, h);
-      rows.push(`<div class="ck${ok ? ' ok' : ''}">${ok ? '✓' : '○'} ${s} ${kind === 'corner' ? '코너' : '엣지'} <small>${pieceLabel(h)}</small></div>`);
+      rows.push(`<div class="ck${ok ? ' ok' : ''}">${ok ? '✓' : '○'} ${s} ${kind}</div>`);
     }
   }
   $('check').innerHTML = rows.join('');
@@ -202,17 +192,16 @@ function updatePlayer() {
 function choose(sol) {
   chosen = sol; playing = false; goToken++;
   document.querySelectorAll('.sol').forEach(el => el.classList.toggle('sel', el.dataset.key === sol.slots.join('+')));
-  $('ptitle').textContent = stage === 'cross' ? `크로스 · ${sol.len}수`
-    : `${sol.slots.join('+')} ${STAGES[stage].name} · ${sol.len}수 (${sol.slots.map(s => SLOT_KO[s]).join(' + ')})`;
+  $('ptitle').textContent = stage === 'cross' ? `Cross · ${sol.len} moves`
+    : `${sol.slots.join('+')} ${STAGES[stage].name} · ${sol.len} moves`;
   resetToStep(0);
 }
 function solKey(s) { return s.slots.join('+') || 'cross'; }
 function solRow(s, best) {
-  return `<div class="sol${s.len === best ? ' best' : ''}" data-key="${solKey(s)}"><span class="nm">${s.slots.join('+') || '크로스'}</span><span class="ln">${s.len}</span><code>${s.sol || '(이미 완성)'}</code></div>`;
+  return `<div class="sol${s.len === best ? ' best' : ''}" data-key="${solKey(s)}"><span class="nm">${s.slots.join('+') || 'Cross'}</span><span class="ln">${s.len}</span><code>${s.sol || 'Already solved'}</code></div>`;
 }
 function showList() {
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.st === stage));
-  $('ltitle').textContent = STAGES[stage].list;
   if (!current) return;
   const list = current[STAGES[stage].key].slice().sort((a, b) => a.len - b.len);
   $('list').innerHTML = list.map(s => solRow(s, list[0].len)).join('');
@@ -225,7 +214,7 @@ function showList() {
 function showSolutions(r) {
   current = r;
   $('scr').textContent = r.scr;
-  $('status').textContent = `풀이 ${r.ms}ms (WASM)`;
+  $('status').textContent = '';
   showList();
 }
 window.addEventListener('hashchange', () => {
@@ -234,18 +223,18 @@ window.addEventListener('hashchange', () => {
 });
 function request(scr) {
   if (!ready) return;
-  $('status').textContent = '푸는 중…';
+  $('status').textContent = 'Solving…';
   worker.postMessage({ id: ++reqId, scr });
 }
 worker.onmessage = (ev) => {
   const d = ev.data;
-  if (d.type === 'progress') { $('loadbar').style.width = (100 * d.done / d.total) + '%'; $('status').textContent = `솔버 준비 중… 표 생성 ${d.done}/${d.total}`; return; }
+  if (d.type === 'progress') { $('loadbar').style.width = (100 * d.done / d.total) + '%'; return; }
   if (d.type === 'ready') { $('loading').hidden = true; }
   if (d.type === 'fatal') $('loading').hidden = true;
-  if (d.type === 'ready') { ready = true; $('status').textContent = `솔버 준비 완료 (${d.ms}ms)`; request(randomScramble()); }
+  if (d.type === 'ready') { ready = true; request(randomScramble()); }
   else if (d.type === 'solved' && d.id === reqId) showSolutions(d);
-  else if (d.type === 'error') $('status').textContent = '오류: ' + d.message;
-  else if (d.type === 'fatal') $('status').textContent = '솔버 로딩 실패: ' + d.message;
+  else if (d.type === 'error') $('status').textContent = d.message;
+  else if (d.type === 'fatal') $('status').textContent = 'Failed to load: ' + d.message;
 };
 $('new').onclick = () => request(randomScramble());
 $('custom').onsubmit = (e) => { e.preventDefault(); const v = $('cin').value.trim(); if (v) request(v); };
@@ -281,4 +270,4 @@ setView();
 render();
 let fast = true;
 function moveMs() { return +$('speed').value / (fast ? 2 : 1); }
-$('fast').onclick = () => { fast = !fast; $('fast').textContent = fast ? '2배속' : '1배속'; $('fast').classList.toggle('primary', fast); };
+$('fast').onclick = () => { fast = !fast; $('fast').textContent = fast ? '2x' : '1x'; $('fast').classList.toggle('primary', fast); };
