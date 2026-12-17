@@ -172,7 +172,7 @@ async function play() {
 }
 function updatePlayer() {
   const m = moves();
-  $('moves').innerHTML = (chosen ? `<span class="mv start${step === 0 ? ' next' : ''}" data-i="-1">Start</span>` : '') + m.map((t, i) => `<span class="mv${i < step - 1 ? ' past' : ''}${i === step - 1 ? ' next' : ''}" data-i="${i}">${t}</span>`).join('');
+  $('moves').innerHTML = (chosen ? `<span class="mv start${step === 0 ? ' next' : ''}" data-i="-1">0</span>` : '') + m.map((t, i) => `<span class="mv${i < step - 1 ? ' past' : ''}${i === step - 1 ? ' next' : ''}" data-i="${i}">${t}</span>`).join('');
   $('stepinfo').textContent = chosen ? `${step} / ${m.length}` : '';
   $('play').textContent = playing ? '⏸' : '▶';
   if (!chosen) { $('check').innerHTML = ''; return; }
